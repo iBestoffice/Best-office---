@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iBest-Office | بست أوفيس لخدمات الصيانة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --primary:#0a4d8c;
+    --primary-light:#1e6bb8;
+    --primary-dark:#062f56;
+    --accent:#f9a826;
+    --accent-dark:#e08900;
+    --soft-bg:#eef3fc;
+    --white:#fff;
+    --wa:#25D366;
+    --wa-dark:#128C7E;
+  }
+  body{
+    font-family:'Cairo',sans-serif;
+    background:#f8faff;
+    color:#1e1e2f;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  .container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+  /* ============ اللوجو ============ */
+  .logo-area{display:flex;align-items:center;gap:14px}
+  .logo-mark{position:relative;width:64px;height:64px;flex-shrink:0}
+  .logo-mark .hex{
+    position:absolute;inset:0;
+    background:linear-gradient(135deg,#f9a826 0%,#ffd166 50%,#e08900 100%);
+    clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+    box-shadow:0 6px 16px rgba(249,168,38,.45);
+  }
+  .logo-mark .hex-inner{
+    position:absolute;inset:5px;
+    background:linear-gradient(145deg,#0a4d8c,#062f56);
+    clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+    display:flex;align-items:center;justify-content:center;z-index:1;
+  }
+  .logo-mark .hex-inner i{font-size:1.7rem;color:#f9a826;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+  .logo-mark .badge-i{
+    position:absolute;top:-6px;right:-8px;
+    width:26px;height:26px;
+    background:#f9a826;color:#062f56;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:.95rem;z-index:2;
+    border:2px solid #062f56;
+    box-shadow:0 3px 8px rgba(0,0,0,.3);
+  }
+  .logo-text h1{font-size:1.8rem;font-weight:900;letter-spacing:-.5px;color:#fff;line-height:1.1}
+  .logo-text h1 .i-letter{color:#f9a826}
+  .logo-text h1 .office{color:#c0d9f5;font-weight:700}
+  .logo-text span{display:block;font-size:.82rem;font-weight:600;color:#a9c8ea;letter-spacing:1.5px;margin-top:2px}
+
+  /* ============ الهيدر ============ */
+  header{
+    background:linear-gradient(135deg,#0a2f5a 0%,#0a4d8c 100%);
+    padding:1rem 0;
+    box-shadow:0 8px 20px rgba(0,20,50,.3);
+    border-bottom:5px solid #f9a826;
+    position:sticky;top:0;z-index:50;
+  }
+  .header-content{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+  .header-contact{display:flex;gap:12px;flex-wrap:wrap}
+  .wa-link{
+    color:#fff;text-decoration:none;
+    background:rgba(255,255,255,.12);
+    padding:10px 18px;border-radius:50px;
+    font-weight:700;display:flex;align-items:center;gap:9px;
+    transition:all .3s;border:1px solid rgba(255,255,255,.2);
+    font-size:.95rem;
+  }
+  .wa-link i{color:#25D366;font-size:1.3rem}
+  .wa-link:hover{background:#25D366;color:#062f56;border-color:#25D366;transform:translateY(-3px);box-shadow:0 10px 20px rgba(37,211,102,.35)}
+  .wa-link:hover i{color:#062f56}
+
+  /* ============ البطل ============ */
+  .hero{background:linear-gradient(120deg,#eef3fc 0%,#fff 70%);padding:60px 0 70px;position:relative;overflow:hidden}
+  .hero::after{
+    content:"⚙️";position:absolute;font-size:18rem;opacity:.03;
+    bottom:-40px;left:-30px;transform:rotate(15deg);color:#0a4d8c;pointer-events:none;
+  }
+  .hero-content{display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+  .hero-text{flex:1 1 350px}
+  .hero-text .badge{
+    display:inline-block;background:#f9a826;color:#1e1e2f;
+    font-weight:700;padding:6px 18px;border-radius:30px;font-size:.9rem;
+    margin-bottom:15px;box-shadow:0 4px 10px rgba(249,168,38,.4);
+  }
+  .hero-text h2{font-size:2.6rem;font-weight:900;color:#0a4d8c;line-height:1.25;margin-bottom:20px}
+  .hero-text h2 span{color:#e08900;border-bottom:4px solid #f9a826;padding-bottom:3px}
+  .hero-text p{font-size:1.15rem;color:#2c3e50;margin-bottom:30px;font-weight:600;max-width:600px}
+  .hero-cta{display:flex;gap:15px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 30px;border-radius:50px;
+    font-weight:700;font-size:1rem;text-decoration:none;
+    transition:all .3s;border:none;cursor:pointer;
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+    font-family:'Cairo',sans-serif;
+  }
+  .btn-wa{background:#25D366;color:#062f56}
+  .btn-wa:hover{background:#1eb956;transform:translateY(-5px) scale(1.02);box-shadow:0 15px 30px rgba(37,211,102,.45)}
+  .btn-primary{background:#0a4d8c;color:#fff}
+  .btn-primary:hover{background:#1e6bb8;transform:translateY(-5px) scale(1.02);box-shadow:0 15px 30px rgba(10,77,140,.3)}
+  .hero-image{flex:1 1 300px;display:flex;justify-content:center}
+  .hero-image .circle-glow{
+    width:270px;height:270px;
+    background:radial-gradient(circle,rgba(249,168,38,.25) 0%,rgba(10,77,140,.05) 70%);
+    border-radius:50%;display:flex;align-items:center;justify-content:center;
+    animation:pulse 4s infinite alternate;
+  }
+  .hero-image .circle-glow i{
+    font-size:7.5rem;color:#0a4d8c;
+    background:rgba(255,255,255,.8);
+    padding:32px;border-radius:50%;
+    box-shadow:0 20px 35px rgba(0,0,0,.12);
+    border:3px solid #f9a826;
+  }
+  @keyframes pulse{0%{transform:scale(1)}100%{transform:scale(1.07)}}
+
+  /* ============ العناوين ============ */
+  .section-title{
+    text-align:center;font-size:2.3rem;font-weight:900;color:#0a4d8c;
+    margin-bottom:15px;position:relative;padding-bottom:15px;
+  }
+  .section-title::after{
+    content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+    width:100px;height:5px;
+    background:linear-gradient(90deg,#f9a826,#1e6bb8);border-radius:5px;
+  }
+  .section-subtitle{text-align:center;font-size:1.05rem;color:#4a5a6e;margin-bottom:50px;font-weight:600}
+
+  /* ============ من نحن ============ */
+  .about{padding:70px 0;background:#fff}
+  .about-card{
+    background:linear-gradient(145deg,#fff,#f5f9ff);
+    padding:40px 50px;border-radius:40px;
+    box-shadow:0 15px 30px rgba(0,40,80,.08);
+    border:1px solid rgba(10,77,140,.1);
+    max-width:900px;margin:0 auto;text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .about-card::before{content:"★";position:absolute;top:-20px;right:20px;font-size:6rem;color:rgba(249,168,38,.08);transform:rotate(20deg)}
+  .about-card p{font-size:1.25rem;font-weight:600;color:#1e2a3a;line-height:1.8}
+  .about-card strong{
+    color:#0a4d8c;font-weight:900;
+    background:linear-gradient(120deg,#f9a826 0%,#f9a826 40%,transparent 80%);
+    background-repeat:no-repeat;background-size:100% 40%;background-position:0 85%;
+    padding:0 5px;
+  }
+
+  /* ============ الخدمات ============ */
+  .services{padding:70px 0;background:#eef3fc}
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px;margin-top:20px}
+  .service-card{
+    background:#fff;padding:30px 25px;border-radius:25px;
+    box-shadow:0 8px 20px rgba(0,30,60,.06);
+    transition:all .35s;border-bottom:5px solid transparent;
+    text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;
+  }
+  .service-card:hover{transform:translateY(-12px);border-bottom-color:#f9a826;box-shadow:0 25px 40px rgba(10,77,140,.12)}
+  .service-icon{
+    font-size:2.5rem;color:#0a4d8c;background:#eef3fc;
+    width:80px;height:80px;display:flex;align-items:center;justify-content:center;
+    border-radius:50%;transition:all .3s;
+  }
+  .service-card:hover .service-icon{background:#f9a826;color:#1e1e2f;transform:rotate(8deg) scale(1.05)}
+  .service-card h3{font-size:1.1rem;font-weight:700;color:#1e2a3a;line-height:1.4}
+
+  /* ============ المميزات ============ */
+  .features{padding:70px 0;background:#fff}
+  .features-grid{display:flex;justify-content:center;flex-wrap:wrap;gap:40px;margin-top:30px}
+  .feature-item{
+    background:linear-gradient(135deg,#fff,#f2f8ff);
+    padding:30px 40px;border-radius:30px;
+    box-shadow:0 10px 25px rgba(0,40,80,.06);
+    display:flex;align-items:center;gap:20px;
+    flex:1 1 280px;border-right:8px solid #f9a826;
+    transition:all .3s;
+  }
+  .feature-item:hover{transform:scale(1.02);box-shadow:0 20px 35px rgba(249,168,38,.15)}
+  .feature-item i{font-size:2.5rem;color:#0a4d8c;background:rgba(10,77,140,.08);padding:15px;border-radius:50%}
+  .feature-item p{font-size:1.15rem;font-weight:700;color:#1e2a3a;margin:0}
+
+  /* ============ التواصل ============ */
+  .contact-section{padding:70px 0;background:linear-gradient(135deg,#0a2f5a 0%,#0a4d8c 100%);color:#fff}
+  .contact-wrapper{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;align-items:center}
+  .address-box,.contact-box{flex:1 1 300px}
+  .address-box h3,.contact-box h3{
+    font-size:1.7rem;font-weight:900;margin-bottom:25px;
+    display:flex;align-items:center;gap:10px;color:#f9a826;
+  }
+  .address-box p{
+    font-size:1.15rem;font-weight:600;
+    background:rgba(255,255,255,.08);padding:25px;border-radius:30px;
+    border-right:6px solid #f9a826;line-height:1.8;
+  }
+  .contact-details{display:flex;flex-direction:column;gap:16px}
+  .contact-item{
+    display:flex;align-items:center;gap:15px;
+    background:rgba(255,255,255,.07);padding:16px 22px;border-radius:50px;
+    font-size:1.1rem;font-weight:700;transition:.3s;
+    border:1px solid rgba(255,255,255,.1);
+    text-decoration:none;color:#fff;
+  }
+  .contact-item:hover{background:rgba(37,211,102,.18);border-color:#25D366;transform:translateX(-8px)}
+  .contact-item i{font-size:1.7rem;color:#25D366;width:40px;text-align:center;flex-shrink:0}
+  .contact-item .label{color:#c0d9f5;font-size:.82rem;font-weight:400;display:block;margin-top:-3px}
+  .contact-item.person-card{background:rgba(249,168,38,.12);border-color:rgba(249,168,38,.4);cursor:default}
+  .contact-item.person-card:hover{transform:none;background:rgba(249,168,38,.18)}
+  .contact-item.person-card i{color:#f9a826}
+
+  /* ============ الفوتر ============ */
+  footer{background:#051a30;color:#a0b8d0;text-align:center;padding:25px 0;font-size:.95rem;border-top:4px solid #f9a826}
+  footer i{color:#f9a826;margin:0 5px}
+
+  /* ============ زر واتساب عائم ============ */
+  .whatsapp-float{
+    position:fixed;bottom:30px;left:30px;
+    background:#25D366;color:#fff;
+    width:65px;height:65px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:2.2rem;box-shadow:0 10px 25px rgba(37,211,102,.5);
+    transition:all .3s;z-index:100;border:3px solid #fff;
+    text-decoration:none;
+  }
+  .whatsapp-float:hover{transform:scale(1.1) rotate(8deg);background:#128C7E}
+
+  /* ============ تجاوب ============ */
+  @media(max-width:768px){
+    .header-content{flex-direction:column;text-align:center}
+    .logo-area{flex-direction:column;gap:8px}
+    .logo-text h1{font-size:1.5rem}
+    .hero-text h2{font-size:2rem}
+    .hero-text p{font-size:1.05rem}
+    .about-card{padding:30px 20px}
+    .about-card p{font-size:1.05rem}
+    .feature-item{padding:20px}
+    .contact-item{font-size:1rem;padding:14px 18px}
+    .section-title{font-size:1.8rem}
+  }
+  @media(max-width:480px){
+    .header-contact{flex-direction:column;width:100%}
+    .wa-link{justify-content:center;width:100%}
+    .btn{width:100%;justify-content:center}
+    .hero-cta{flex-direction:column}
+    .logo-text h1{font-size:1.3rem}
+    .whatsapp-float{width:55px;height:55px;font-size:1.8rem;bottom:20px;left:20px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ الهيدر ============ -->
+<header>
+  <div class="container header-content">
+    <div class="logo-area">
+      <div class="logo-mark">
+        <div class="hex"></div>
+        <div class="hex-inner"><i class="fas fa-microchip"></i></div>
+        <div class="badge-i">i</div>
+      </div>
+      <div class="logo-text">
+        <h1><span class="i-letter">i</span>Best<span class="office">-Office</span></h1>
+        <span>بست أوفيس لخدمات الصيانة</span>
+      </div>
+    </div>
+
+    <!-- الأرقام تفتح واتساب -->
+    <div class="header-contact">
+      <a class="wa-link" href="https://wa.me/201123242020" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i> 01123242020
+      </a>
+      <a class="wa-link" href="https://wa.me/201275705444" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i> 01275705444
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ البطل ============ -->
+<section class="hero">
+  <div class="container hero-content">
+    <div class="hero-text">
+      <span class="badge"><i class="fas fa-bolt"></i> خبرة واحترافية</span>
+      <h2>حلول صيانة <span>متكاملة</span> وخدمات تقنية متقدمة</h2>
+      <p>نقدم لك أفضل خدمات صيانة الكمبيوتر واللابتوب وأنظمة الأمان بأعلى معايير الجودة وأفضل الأسعار.</p>
+      <div class="hero-cta">
+        <a class="btn btn-wa" href="https://wa.me/201123242020" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-whatsapp"></i> تواصل عبر واتساب
+        </a>
+        <a class="btn btn-primary" href="#services">
+          <i class="fas fa-tools"></i> تعرف على خدماتنا
+        </a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="circle-glow"><i class="fas fa-laptop-medical"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ من نحن ============ -->
+<section class="about">
+  <div class="container">
+    <h2 class="section-title">من نحن</h2>
+    <div class="about-card">
+      <p>
+        نحن في <strong>iBest-Office</strong> نقدم حلول صيانة متكاملة وخدمات تقنية متقدمة في مجال أجهزة الكمبيوتر، اللابتوب، وأنظمة الأمان.
+        خبرتنا وفريقنا المتخصص يضمنان لك أعلى معايير الجودة، سرعة الإنجاز، وأفضل الأسعار.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ الخدمات ============ -->
+<section class="services" id="services">
+  <div class="container">
+    <h2 class="section-title">خدماتنا</h2>
+    <p class="section-subtitle">نغطي جميع احتياجاتك التقنية بأيدي خبراء</p>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon"><i class="fas fa-laptop"></i></div><h3>صيانة وإصلاح أجهزة الكمبيوتر واللابتوب</h3></div>
+      <div class="service-card"><div class="service-icon"><i class="fas fa-video"></i></div><h3>تركيب وصيانة أنظمة كاميرات المراقبة</h3></div>
+      <div class="service-card"><div class="service-icon"><i class="fas fa-phone-volume"></i></div><h3>أنظمة الإنتركم الصوتي والمرئي</h3></div>
+      <div class="service-card"><div class="service-icon"><i class="fas fa-satellite-dish"></i></div><h3>تركيب وصيانة الدش المركزي</h3></div>
+      <div class="service-card"><div class="service-icon"><i class="fas fa-music"></i></div><h3>تصميم وتنفيذ أنظمة الصوت الاحترافية</h3></div>
+      <div class="service-card"><div class="service-icon"><i class="fas fa-fingerprint"></i></div><h3>أجهزة البصمة وأنظمة التحكم في الدخول</h3></div>
+      <div class="service-card"><div class="service-icon"><i class="fas fa-print"></i></div><h3>إعادة تعبئة أحبار الطابعات</h3></div>
+      <div class="service-card"><div class="service-icon"><i class="fas fa-database"></i></div><h3>استرجاع البيانات المفقودة من الفلاشات والهارد ديسك</h3></div>
+      <div class="service-card"><div class="service-icon"><i class="fas fa-compact-disc"></i></div><h3>توفير برامج هندسية، جرافيك، مونتاج وغيرها</h3></div>
+      <div class="service-card"><div class="service-icon"><i class="fas fa-headphones"></i></div><h3>قسم خاص لإكسسوارات الكمبيوتر والموبايل</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ المميزات ============ -->
+<section class="features">
+  <div class="container">
+    <h2 class="section-title">مميزاتنا</h2>
+    <p class="section-subtitle">لماذا تختار iBest-Office؟</p>
+    <div class="features-grid">
+      <div class="feature-item"><i class="fas fa-chalkboard-teacher"></i><p>استشارات فنية قبل التأسيس والتشطيب</p></div>
+      <div class="feature-item"><i class="fas fa-medal"></i><p>أفضل سعر – أفضل خدمة – أفضل ضمان</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ العنوان والتواصل ============ -->
+<section class="contact-section">
+  <div class="container contact-wrapper">
+    <div class="address-box">
+      <h3><i class="fas fa-map-marker-alt"></i> العنوان</h3>
+      <p>
+        حدائق أكتوبر - شارع المنتزه - مول كمبوند المنتزه<br>
+        الدور الأول - فوق كافيه القصر 2
+      </p>
+    </div>
+    <div class="contact-box">
+      <h3><i class="fab fa-whatsapp"></i> التواصل عبر واتساب</h3>
+      <div class="contact-details">
+        <!-- اضغط على الرقم يفتح واتساب -->
+        <a class="contact-item" href="https://wa.me/201123242020" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-whatsapp"></i>
+          <div>
+            01123242020
+            <span class="label">اضغط للمحادثة على واتساب</span>
+          </div>
+        </a>
+        <a class="contact-item" href="https://wa.me/201275705444" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-whatsapp"></i>
+          <div>
+            01275705444
+            <span class="label">اضغط للمحادثة على واتساب</span>
+          </div>
+        </a>
+        <div class="contact-item person-card">
+          <i class="fas fa-user-tie"></i>
+          <div>
+            م/ سامر
+            <span class="label">المسؤول عن الخدمة</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ الفوتر ============ -->
+<footer>
+  <div class="container">
+    <p>© 2025 <i class="fas fa-microchip"></i> iBest-Office - بست أوفيس لخدمات الصيانة. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<!-- زر واتساب عائم -->
+<a class="whatsapp-float" href="https://wa.me/201123242020" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا على واتساب">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+</body>
+</html>
